@@ -37,7 +37,6 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
-// ✅ JWT CONFIG
 var jwtSettings = builder.Configuration.GetSection("Jwt");
 
 builder.Services.AddAuthentication("Bearer")
@@ -59,7 +58,6 @@ builder.Services.AddAuthentication("Bearer")
 
 var app = builder.Build();
 app.UseMiddleware<ExceptionMiddleware>();
-// ✅ MIDDLEWARE PIPELINE
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -68,8 +66,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// ✅ IMPORTANT
-app.UseAuthentication();   // MUST COME FIRST
+
+app.UseAuthentication();  
 app.UseAuthorization();
 
 app.MapControllers();
